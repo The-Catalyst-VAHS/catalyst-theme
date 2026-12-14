@@ -1,0 +1,58 @@
+name: Deploy
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site
+        env:
+          ASSET_VERSION: ${{ github.sha }}
+        run: |
+          mkdir -p _site
+          cp -R loader components _site/
+
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const path = '_site/loader/loader.js';
+          const source = fs.readFileSync(path, 'utf8');
+          const placeholder = '__ASSET_VERSION__';
+
+          if (!source.includes(placeholder)) {
+            throw new Error(`Missing ${placeholder} in ${path}`);
+          }
+
+          fs.writeFileSync(
+            path,
+            source.replaceAll(placeholder, process.env.ASSET_VERSION)
+          );
+          NODE
+
+          touch _site/.nojekyll
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
