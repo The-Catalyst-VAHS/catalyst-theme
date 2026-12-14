@@ -5,7 +5,7 @@ const compoments = [
     {
         selector: '.catalyst-print-edition',
         script: 'components/print-edition/print-edition.js',
-        style: 'compenents/print-edition/print-edition.css'
+        style: 'components/print-edition/print-edition.css'
     }
 ]
 
