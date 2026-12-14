@@ -1,0 +1,87 @@
+.catalyst-print-edition {
+    background: #ed6a24;
+    padding: 45px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    color: #17130f;
+    max-width: 100%;
+}
+
+.catalyst-print-edition__flipbook {
+    width: 100%;
+    max-width: 350px;
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.catalyst-print-edition__flipbook .big-flipbook,
+.catalyst-print-edition__flipbook .book-thumbnail {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.catalyst-print-edition__flipbook .book-thumbnail img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+.catalyst-print-edition__info {
+    width: 100%;
+    max-width: 400px;
+    justify-self: center;
+}
+
+.catalyst-print-edition__info h2 {
+    font-family: Georgia, serif;
+    color: #fff;
+    font-size: 42px;
+    margin: 0 0 15px;
+}
+
+.catalyst-print-edition__info p {
+    font-size: 16px;
+    color: #fff;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.catalyst-print-edition__print-button {
+    display: inline-block;
+    background: #17130f;
+    color: white !important;
+    text-decoration: none !important;
+    padding: 14px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.catalyst-print-edition__print-button:hover {
+    background: white;
+    color: #17130f !important;
+}
+
+.catalyst-print-edition__flipbook-loading {
+    color: #17130f;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .catalyst-print-edition {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 30px;
+    }
+
+    .catalyst-print-edition__info h2 {
+        font-size: 34px;
+    }
+}
